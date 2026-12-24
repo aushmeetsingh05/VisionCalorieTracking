@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "vision-calorie-tracking",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Cheapest option. "gemini-3.8-flash" is a bigger model that costs more on the paid tier.
+    "GEMINI_MODEL": "gemini-3.5-flash-lite"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "calories",
+      // Replaced with the real id when hosting (see README).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
